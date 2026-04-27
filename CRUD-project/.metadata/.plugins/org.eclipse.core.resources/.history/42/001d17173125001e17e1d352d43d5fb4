@@ -1,0 +1,36 @@
+package com.example.demo.utility;
+
+
+import org.openqa.selenium.WebElement;
+
+import java.util.List;
+
+import javax.annotation.PostConstruct;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.springframework.stereotype.Service;
+
+import lombok.AllArgsConstructor;
+
+@Service
+@AllArgsConstructor
+public class ScraperService {
+	
+	private static final String URL = "https://relatedwords.org/relatedto/";
+	
+	private final ChromeDriver driver;
+	
+	@PostConstruct
+	void postConstruct() {
+		scrape("Java");
+	}
+	
+	public void scrape(final String value) {
+		driver.get(URL + value);
+		final WebElement words = driver.findElementsByClassName("words");
+		final List<WebElement> wordList = words.findElements(By.tagName("a"));
+		wordList.forEach(word -> System.out.println(word.getText()));
+		driver.quit();
+	}
+} 

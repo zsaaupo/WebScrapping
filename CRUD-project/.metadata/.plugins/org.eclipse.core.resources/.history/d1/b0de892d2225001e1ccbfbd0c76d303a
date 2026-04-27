@@ -1,0 +1,21 @@
+package com.example.demo.utility;
+
+import javax.print.event.PrintJobAttributeEvent;
+
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.springframework.stereotype.Service;
+
+import lombok.AllArgsConstructor;
+
+@Service
+@AllArgsConstructor
+public class ScraperService {
+	
+	private static final String URL = "";
+	
+	private final ChromeDriver driver;
+	
+	public void scrape(final String value) {
+		driver.get(URL);
+	}
+}

@@ -1,0 +1,27 @@
+package com.example.demo.utility;
+
+
+import org.openqa.selenium.WebElement;
+
+import java.util.List;
+
+import javax.annotation.PostConstruct;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.springframework.stereotype.Service;
+
+import lombok.AllArgsConstructor;
+
+@Service
+@AllArgsConstructor
+public class ScraperService {
+	
+	WebDriver driver = new ChromeDriver();
+	
+	public void scrap() {
+		
+	}
+	
+} 

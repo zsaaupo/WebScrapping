@@ -1,0 +1,23 @@
+package com.example.demo.model;
+
+import javax.persistence.Entity;
+import javax.persistence.Table;
+
+import lombok.Data;
+@Entity
+@Data
+@Table(name = "First_100_Movie")
+public class MovieModel {
+
+	private Integer id;	
+	private String titel;
+	private String year;
+	private String rating;
+	@Override
+	public String toString() {
+		return "MovieModel [titel=" + titel + ", year=" + year + ", rating=" + rating + "]";
+	}
+	
+	
+	
+}
